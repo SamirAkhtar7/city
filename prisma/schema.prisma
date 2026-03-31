@@ -1,0 +1,33 @@
+// =====================
+// Prisma Schema: Loan Management System
+// =====================
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma-client"
+}
+
+// Counter table used to generate unique loan numbers per year
+
+
+datasource db {
+  provider = "mysql"
+  // Connection URL moved to prisma.config.ts per Prisma 7+ requirements
+}
+
+// =================================STATE & CITY=====================================
+
+model State {
+  stateCode String @id
+  stateName String
+  cities    City[]
+}
+
+model City {
+  cityCode  String @id
+  cityName  String
+  state     State  @relation(fields: [stateCode], references: [stateCode])
+  stateCode String
+}
+
+// =================================USERS=====================================
+
