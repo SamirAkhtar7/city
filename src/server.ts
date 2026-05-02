@@ -8,6 +8,7 @@ import { prisma } from "./db/db.js";
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// getthe states
 app.get("/states", async (req: Request, res: Response) => {
   try {
     const { search = "", stateCode } = req.query;
